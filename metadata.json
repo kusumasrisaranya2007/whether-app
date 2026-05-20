@@ -1,0 +1,6 @@
+{
+  "name": "Weather Dashboard",
+  "description": "A clean, modern, and highly polished real-time Weather Dashboard fetching live metrics via asynchronous public REST APIs with integrated request logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
