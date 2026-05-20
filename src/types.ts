@@ -86,3 +86,29 @@ export interface NetworkLog {
   responseSize?: string;
   payload?: any;
 }
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  category: string;
+  rating: number;
+  image: string;
+  weatherMatch: ('clear' | 'rainy' | 'cold' | 'foggy' | 'universal')[];
+  stock: number;
+}
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}
+
+export interface FilterState {
+  category: string;
+  maxPrice: number;
+  searchQuery: string;
+  sortBy: 'price-asc' | 'price-desc' | 'rating-desc' | 'none';
+  weatherAdaptiveOnly: boolean;
+}
+

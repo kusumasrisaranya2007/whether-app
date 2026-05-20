@@ -1,38 +1,142 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  --font-display: 'VT323', monospace;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* Custom scrollbars */
+/* Custom scrollbars - Neon terminal style */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: #00f0ff;
+  border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #ff007f;
 }
 
-/* Smooth base transition */
-*, *::before, *::after {
-  transition-property: background-color, border-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+/* Base style resets with digital CRT screen feel */
+body {
+  background-color: #050508;
+  color: #00f0ff;
+  text-shadow: 0 0 2px rgba(0, 240, 255, 0.3);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Glitch effects and chromatic aberration simulated styles */
+.glitch-text {
+  position: relative;
+  color: #00f0ff;
+  text-shadow: 
+    -2px 0 #ff007f, 
+    2px 2px #00f0ff;
+}
+
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -1px;
+  text-shadow: 2px -1px #ff007f;
+  top: 0;
+  color: #00f0ff;
+  background: #050508;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0); 
+  animation: noise-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-border {
+  border: 2px solid #00f0ff;
+  box-shadow: 
+    0px 0px 8px rgba(0, 240, 255, 0.4),
+    inset 0px 0px 8px rgba(0, 240, 255, 0.2);
+}
+
+.magenta-border {
+  border: 2px solid #ff007f;
+  box-shadow: 
+    0px 0px 8px rgba(255, 0, 127, 0.4),
+    inset 0px 0px 8px rgba(255, 0, 127, 0.2);
+}
+
+/* Grid overlay background scanlines */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.06), 
+    rgba(0, 255, 0, 0.02), 
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+}
+
+/* Noise animations */
+@keyframes noise-anim {
+  0% {
+    clip: rect(51px, 9999px, 28px, 0);
+  }
+  5% {
+    clip: rect(70px, 9999px, 105px, 0);
+  }
+  10% {
+    clip: rect(4px, 9999px, 122px, 0);
+  }
+  15% {
+    clip: rect(110px, 9999px, 80px, 0);
+  }
+  20% {
+    clip: rect(25px, 9999px, 5px, 0);
+  }
+  100% {
+    clip: rect(85px, 9999px, 90px, 0);
+  }
+}
+
+@keyframes noise-anim-2 {
+  0% {
+    clip: rect(15px, 9999px, 66px, 0);
+  }
+  100% {
+    clip: rect(112px, 9999px, 11px, 0);
+  }
+}
+
+.pixel-corners {
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0, 
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+/* Glitch pulse animations */
+@keyframes micro-flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 0.99;
+    filter: hue-rotate(0deg);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
+    filter: hue-rotate(90deg);
+  }
+}
+
+.terminal-flicker {
+  animation: micro-flicker 5s infinite;
 }
